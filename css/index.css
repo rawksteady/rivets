@@ -1,0 +1,483 @@
+body {
+	font-family: var(--font-sans);
+}
+
+main {
+	max-width: 72rem;
+	margin: 0 auto;
+	padding: 0 1rem 3rem;
+}
+
+/* Monospace like the old <pre>, but as a paragraph so it wraps on narrow screens (WCAG 1.4.10). */
+.tagline {
+	font-family: var(--font-mono);
+	font-size: var(--text-2-size);
+	line-height: var(--text-2-leading);
+	letter-spacing: var(--text-2-tracking);
+}
+
+.legend {
+	color: var(--color-neutral-700);
+}
+
+main > h2,
+.group > h2 {
+	margin: 3rem 0 0.5rem;
+}
+
+.ramp h3,
+.tracking-export h3,
+.contrast-picker legend {
+	margin: var(--size-6) 0 var(--size-2);
+	font-size: var(--text-4-size);
+	line-height: var(--text-4-leading);
+	letter-spacing: var(--text-4-tracking);
+}
+
+/* Keep the hidden attribute working even on elements that set their own display. */
+[hidden] {
+	display: none !important;
+}
+
+/* Hide text visually but keep it for screen readers (used to make labels unique). */
+.visually-hidden {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	margin: -1px;
+	padding: 0;
+	overflow: hidden;
+	clip-path: inset(50%);
+	white-space: nowrap;
+	border: 0;
+}
+
+/* ---------- Type section ---------- */
+
+.type-samples {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+/* Each row: details and tracking slider on the left, the sample text on the right. */
+.type-samples li {
+	display: grid;
+	grid-template-columns: 14rem 1fr;
+	gap: var(--size-4);
+	align-items: start;
+	padding: var(--size-5) 0;
+	border-top: 1px solid var(--color-neutral-200);
+}
+
+.type-samples .meta {
+	display: flex;
+	flex-direction: column;
+	gap: var(--size-1);
+	font-family: var(--font-mono);
+	font-size: var(--text-2-size);
+	line-height: var(--text-2-leading);
+	color: var(--color-neutral-600);
+}
+
+.type-samples .name {
+	font-weight: 600;
+	color: var(--color-neutral-950);
+}
+
+/* Measure in ch, so every size wraps at roughly 65 characters a line. */
+.type-samples p {
+	max-width: 65ch;
+	margin: 0;
+	color: var(--color-neutral-950);
+	overflow-wrap: anywhere;
+}
+
+/* Slider, current value and reset button, stacked under the size details. */
+.tracking-control {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: var(--size-1) var(--size-2);
+	margin-top: var(--size-2);
+}
+
+.tracking-control label {
+	flex-basis: 100%;
+	color: var(--color-neutral-950);
+}
+
+.tracking-control input[type="range"] {
+	flex: 1 1 8rem;
+	min-height: 1.5rem; /* 24px target size, WCAG 2.5.8 */
+	margin: 0;
+	accent-color: var(--color-blue-600);
+}
+
+.tracking-value {
+	flex-basis: 100%;
+}
+
+/* Changed rows show their value in blue, so edited steps stand out. */
+.type-samples li[data-changed] .tracking-value {
+	color: var(--color-blue-700);
+	font-weight: 600;
+}
+
+.tracking-control button,
+.tracking-actions button {
+	min-height: 1.5rem; /* 24px target size, WCAG 2.5.8 */
+	padding: var(--size-1) var(--size-3);
+	font: inherit;
+	color: var(--color-neutral-950);
+	background: var(--color-neutral-100);
+	border: 1px solid var(--color-neutral-500); /* 4.73:1 on white, meets 3:1 for UI parts (WCAG 1.4.11) */
+	border-radius: var(--radius-3);
+	cursor: pointer;
+}
+
+.tracking-control button:hover,
+.tracking-actions button:hover {
+	background: var(--color-neutral-200);
+}
+
+.tracking-control button:focus-visible,
+.tracking-actions button:focus-visible,
+.tracking-control input[type="range"]:focus-visible {
+	outline: 2px solid var(--color-blue-600);
+	outline-offset: 2px;
+}
+
+.tracking-export {
+	margin-bottom: var(--size-5);
+}
+
+.tracking-export pre {
+	margin: var(--size-3) 0;
+	padding: var(--size-3) var(--size-4);
+	overflow-x: auto;
+	font-family: var(--font-mono);
+	font-size: var(--text-2-size);
+	line-height: var(--text-2-leading);
+	color: var(--color-neutral-50);
+	background: var(--color-neutral-950);
+	border-radius: var(--radius-4);
+}
+
+.tracking-actions {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: var(--size-2) var(--size-3);
+}
+
+.tracking-status {
+	margin: 0;
+	font-size: var(--text-2-size);
+	line-height: var(--text-2-leading);
+	color: var(--color-neutral-700);
+}
+
+/* Narrow screens: stack details above the sample so nothing scrolls sideways (WCAG 1.4.10). */
+@media (max-width: 40rem) {
+	.type-samples li {
+		grid-template-columns: 1fr;
+		gap: var(--size-3);
+	}
+}
+
+/* ---------- Radius section ---------- */
+
+.radius-samples {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(8rem, 1fr));
+	gap: var(--size-5) var(--size-4);
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.radius-samples li {
+	display: flex;
+	flex-direction: column;
+	gap: var(--size-1);
+	font-family: var(--font-mono);
+	font-size: var(--text-2-size);
+	line-height: var(--text-2-leading);
+	color: var(--color-neutral-600);
+}
+
+.radius-samples .name {
+	font-weight: 600;
+	color: var(--color-neutral-950);
+}
+
+/*
+ * Corner sample: only the top and left edges are drawn, and only the top-left
+ * corner is rounded, so each radius is easy to compare. The radius comes from
+ * the --radius variable set inline on each swatch.
+ */
+.radius-box {
+	aspect-ratio: 1;
+	max-width: var(--size-9);
+	margin-bottom: var(--size-2);
+	border-top: 2px solid var(--color-blue-600);
+	border-left: 2px solid var(--color-blue-600);
+	border-top-left-radius: var(--radius);
+}
+
+/* --radius-full: a filled circle with all four edges. */
+.radius-box-full {
+	background: var(--color-blue-100);
+	border: 2px solid var(--color-blue-600);
+	border-radius: var(--radius-full);
+}
+
+.swatches {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(6rem, 1fr));
+	gap: var(--size-2);
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.swatches li {
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+	min-height: 5rem;
+	padding: var(--size-2);
+	border-radius: var(--radius-4);
+	background: var(--bg);
+	color: var(--fg);
+}
+
+.swatches .step {
+	font-weight: 600;
+}
+
+.swatches .ratio {
+	font-family: var(--font-mono);
+	font-size: var(--text-2-size);
+	line-height: var(--text-2-leading);
+}
+/* ---------- Contrast checker ---------- */
+
+/* Result on top (preview and numbers side by side), the two pickers below. */
+.contrast-result {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr));
+	gap: var(--size-4);
+	margin: var(--size-5) 0;
+}
+
+/* The preview is painted with the chosen pair. The script sets both variables. */
+.contrast-preview {
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+	gap: var(--size-2);
+	padding: var(--size-5);
+	color: var(--contrast-text);
+	background: var(--contrast-background);
+	border-radius: var(--radius-6);
+	box-shadow: inset 0 0 0 1px var(--color-neutral-200); /* keeps a white preview visible on the white page */
+}
+
+.contrast-preview p {
+	margin: 0;
+}
+
+/* 32px: large text in WCAG terms. */
+.contrast-preview-large {
+	font-size: var(--text-5-size);
+	line-height: var(--text-5-leading);
+	letter-spacing: var(--text-5-tracking);
+	font-weight: 600;
+}
+
+/* 16px: normal text in WCAG terms. */
+.contrast-preview-normal {
+	font-size: var(--text-3-size);
+	line-height: var(--text-3-leading);
+	letter-spacing: var(--text-3-tracking);
+}
+
+.contrast-summary {
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	gap: var(--size-3);
+}
+
+.contrast-ratio {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: baseline;
+	gap: var(--size-1) var(--size-3);
+	margin: 0;
+}
+
+.contrast-ratio-value {
+	font-family: var(--font-mono);
+	font-size: var(--text-6-size);
+	line-height: var(--text-6-leading);
+	font-weight: 600;
+}
+
+.contrast-ratio-verdict {
+	font-size: var(--text-4-size);
+	line-height: var(--text-4-leading);
+	font-weight: 600;
+}
+
+.contrast-tokens {
+	margin: 0;
+	font-size: var(--text-2-size);
+	line-height: var(--text-2-leading);
+}
+
+/* pre-line keeps the line break between the two declarations. */
+.contrast-tokens code {
+	white-space: pre-line;
+}
+
+.contrast-levels {
+	border-collapse: collapse;
+	font-size: var(--text-2-size);
+	line-height: var(--text-2-leading);
+}
+
+.contrast-levels th,
+.contrast-levels td {
+	padding: var(--size-1) var(--size-4) var(--size-1) 0;
+	text-align: left;
+	border-bottom: 1px solid var(--color-neutral-200);
+}
+
+.contrast-levels thead th {
+	color: var(--color-neutral-700);
+}
+
+.contrast-levels tbody th {
+	font-weight: 400;
+}
+
+/* Color only reinforces the result. The cell text always says Pass or Fail. */
+.contrast-levels td[data-result="pass"] {
+	color: var(--color-green-800); /* 7.09:1 on white */
+	font-weight: 600;
+}
+
+.contrast-levels td[data-result="fail"] {
+	color: var(--color-red-700); /* 6.42:1 on white */
+}
+
+#contrast-swap {
+	min-height: 1.5rem; /* 24px target size, WCAG 2.5.8 */
+	padding: var(--size-1) var(--size-3);
+	font: inherit;
+	color: var(--color-neutral-950);
+	background: var(--color-neutral-100);
+	border: 1px solid var(--color-neutral-500); /* meets 3:1 for UI parts (WCAG 1.4.11) */
+	border-radius: var(--radius-3);
+	cursor: pointer;
+}
+
+#contrast-swap:hover {
+	background: var(--color-neutral-200);
+}
+
+#contrast-swap:focus-visible {
+	outline: 2px solid var(--color-blue-600);
+	outline-offset: 2px;
+}
+
+.contrast-pickers {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(min(100%, 28rem), 1fr));
+	gap: var(--size-4);
+}
+
+.contrast-picker {
+	display: flex;
+	flex-direction: column;
+	gap: var(--size-2);
+	min-width: 0;
+	margin: 0;
+	padding: 0;
+	border: 0;
+}
+
+.contrast-picker legend {
+	padding: 0;
+	margin-bottom: var(--size-2);
+}
+
+.contrast-picker-value {
+	font-weight: 400;
+}
+
+/* Ramp name on the left, swatches on the right. */
+.contrast-row {
+	display: grid;
+	grid-template-columns: 4.5rem 1fr;
+	align-items: center;
+	gap: var(--size-2);
+}
+
+.contrast-row-name {
+	font-size: var(--text-2-size);
+	line-height: var(--text-2-leading);
+	color: var(--color-neutral-700);
+}
+
+/* Wraps on narrow screens, so nothing scrolls sideways (WCAG 1.4.10). */
+.contrast-row-swatches {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--size-1);
+}
+
+/* 28px swatches: above the 24px minimum target size (WCAG 2.5.8). */
+.contrast-swatch {
+	display: block;
+	cursor: pointer;
+}
+
+.contrast-swatch-chip {
+	display: block;
+	width: 1.75rem;
+	height: 1.75rem;
+	background: var(--swatch);
+	border-radius: var(--radius-3);
+	box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.15); /* edge for the lightest swatches */
+}
+
+/*
+ * Selected: a dark ring outside a white gap, so it is visible next to any swatch.
+ * Neutral-950 on the white page is 19.79:1, above 3:1 (WCAG 1.4.11).
+ */
+.contrast-swatch input:checked + .contrast-swatch-chip {
+	box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.15), 0 0 0 2px #fff, 0 0 0 4px var(--color-neutral-950);
+}
+
+/* Keyboard focus: a blue outline beyond the selection ring, so both can show at once. */
+.contrast-swatch input:focus-visible + .contrast-swatch-chip {
+	outline: 2px solid var(--color-blue-600);
+	outline-offset: 4px;
+}
+
+/* Windows High Contrast: shadows are removed, so mark the selection with a border instead. */
+@media (forced-colors: active) {
+	.contrast-swatch-chip {
+		forced-color-adjust: none;
+		border: 1px solid CanvasText;
+	}
+
+	/* A thick border, so the focus outline above stays free to show keyboard focus. */
+	.contrast-swatch input:checked + .contrast-swatch-chip {
+		border: 4px solid Highlight;
+	}
+}
