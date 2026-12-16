@@ -8,7 +8,7 @@
 - NEVER be "lazy"
 - NEVER skip things "just because"
 - NEVER fabricate data or results. Data and results MUST be real and accurate to the relevant topic.
-- Comment code liberally. It should be clear what the code does without having to decipher it. Use human language.
+- Comments are free and should be used. No filler, no deciphering and to the point.
 
 ## Debugging
 
