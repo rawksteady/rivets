@@ -1,4 +1,4 @@
-# C.A.T.C.H — Claude Code Guide
+# R.I.V.E.T.S. — Claude Code Guide
 
 - Security is paramount. Flag and discuss security risks immediately.
 - Performance is paramount. Flag and discuss performance risks immediately.

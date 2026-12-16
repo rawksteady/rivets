@@ -1,0 +1,14 @@
+/* @rivets/tokens — design tokens as CSS custom properties. */
+
+:root {
+	--rv-font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, SF Mono, Menlo, Consolas, Liberation Mono, monospace;
+	--rv-font-features: "";
+	--rv-font-size: 0.8125rem;
+	--rv-font-leading: 1.5;
+
+	color-scheme: light dark;
+	/* Assuming #f5f5f5, #535353 is the lightest possible for 7.00:1 */
+	/* Assuming #111111, #9f9f9f is the lightest possible for 7.00:1 */
+	--rv-color-fg: light-dark(#535353, #9f9f9f);
+	--rv-color-bg: light-dark(#f5f5f5, #111111);
+}

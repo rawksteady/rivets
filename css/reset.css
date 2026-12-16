@@ -1,0 +1,63 @@
+*,
+*:after,
+*:before {
+	box-sizing: border-box;
+}
+html {
+	-webkit-text-size-adjust: 100%;
+					text-size-adjust: 100%;
+	text-rendering: geometricPrecision;
+	-webkit-font-smoothing: antialiased;
+	-moz-osx-font-smoothing: grayscale;
+}
+body {
+	margin: 0;
+}
+code,
+kbd,
+samp,
+pre {
+	font: inherit;
+}
+button,
+input,
+optgroup,
+select,
+textarea {
+	font: inherit;
+}
+img,
+picture,
+video,
+canvas,
+object {
+	display: block;
+	max-inline-size: 100%;
+}
+svg {
+	block-size: auto;
+	max-inline-size: 100%;
+	vertical-align: middle;
+}
+img,
+video {
+	block-size: auto;
+}
+figure {
+	margin: 0;
+}
+[hidden]:not([hidden="until-found" i]) {
+	display: none !important;
+}
+@media (prefers-reduced-motion: reduce) {
+	*,
+	*:before,
+	*:after {
+		animation-delay: 0s !important;
+		animation-duration: 0.01ms !important;
+		animation-iteration-count: 1 !important;
+		transition-delay: 0s !important;
+		transition-duration: 0.01ms !important;
+		scroll-behavior: auto !important;
+	}
+}

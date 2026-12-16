@@ -1,0 +1,121 @@
+# Git ignore rules for R.I.V.E.T.S.
+# Plain CSS, no build step. Rules below also cover tooling that may be added later.
+
+# ---------------------------------------------------------------------------
+# Secrets and credentials (security: never commit these)
+# ---------------------------------------------------------------------------
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+*.crt
+*.csr
+.npmrc
+.netrc
+secrets.*
+credentials.*
+
+# ---------------------------------------------------------------------------
+# Operating system metadata
+# ---------------------------------------------------------------------------
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+.Spotlight-V100
+.Trashes
+.fseventsd
+.TemporaryItems
+.DocumentRevisions-V100
+Icon?
+
+# Windows
+Thumbs.db
+Thumbs.db:encryptable
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+
+# Linux
+*~
+.directory
+.Trash-*
+.nfs*
+
+# ---------------------------------------------------------------------------
+# Editors and IDEs
+# ---------------------------------------------------------------------------
+# VS Code: ignore personal state, keep shared project settings
+.vscode/*
+!.vscode/settings.json
+!.vscode/extensions.json
+*.code-workspace
+.history/
+
+# JetBrains
+.idea/
+*.iml
+
+# Vim / Emacs / Sublime
+*.swp
+*.swo
+*.un~
+\#*\#
+.\#*
+*.sublime-workspace
+
+# ---------------------------------------------------------------------------
+# AI assistant local state (shared CLAUDE.md stays tracked)
+# ---------------------------------------------------------------------------
+.claude/settings.local.json
+
+# ---------------------------------------------------------------------------
+# Package managers and dependencies
+# ---------------------------------------------------------------------------
+node_modules/
+.pnpm-store/
+.yarn/*
+!.yarn/releases
+!.yarn/plugins
+.pnp.*
+
+# ---------------------------------------------------------------------------
+# Build output, caches and coverage
+# ---------------------------------------------------------------------------
+dist/
+build/
+out/
+.cache/
+.parcel-cache/
+.vite/
+.eslintcache
+.stylelintcache
+*.tsbuildinfo
+coverage/
+.nyc_output/
+
+# ---------------------------------------------------------------------------
+# Logs and temporary files
+# ---------------------------------------------------------------------------
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+*.tmp
+*.temp
+*.bak
+*.orig
+tmp/
+temp/
+
+# ---------------------------------------------------------------------------
+# Test and audit reports (e.g. accessibility, performance)
+# ---------------------------------------------------------------------------
+.lighthouseci/
+playwright-report/
+test-results/
